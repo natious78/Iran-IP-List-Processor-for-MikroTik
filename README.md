@@ -8,7 +8,7 @@ This Python script downloads a MikroTik RouterOS script file containing Iranian 
   ```
   https://raw.githubusercontent.com/MrAriaNet/Get-IP-Iran/main/list.rsc
   ```
-- Saves the output as a plain text file: `iran_ip_list.txt`.
+- Saves IPv4 and IPv6 entries together in `iran_ip_list.txt`. Each address family uses its own RouterOS firewall address list named `Iran`.
 
 ## 🛠️ Requirements
 
@@ -23,31 +23,17 @@ pip install requests
 
 ## 🚀 How to Use
 
-1. Clone this repository:
-
-
-2. Run the script:
+Run the script from the repository directory.
 
 ```bash
 python getIranIpsForMicrotik.py
 ```
 
-3. The result will be saved in:
-
-```
-iran_ip_list.txt
-```
-
-
 ## 📂 Output Example
-
-
-It will be  :
 
 ```
 /ip firewall address-list
 add address=2.57.3.0/24 list=Iran
-.
-.
-.
+/ipv6 firewall address-list
+add address=2001:678:b0::/46 list=Iran
 ```
